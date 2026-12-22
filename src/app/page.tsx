@@ -20,11 +20,12 @@ export default async function Home() {
   return (
     <main
       id="main-content"
-      className="mx-auto max-w-[50rem] px-6 py-14 sm:py-20"
+      className="mx-auto max-w-[50rem] px-5 pt-10 pb-[calc(3.5rem+env(safe-area-inset-bottom))] sm:px-8 sm:py-20"
     >
       <Header
         name={profile.name}
         role={profile.role}
+        location={profile.location}
         summary={profile.summary}
         links={profile.links}
       />

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-[50rem] px-6 py-24">
+    <main className="mx-auto max-w-[50rem] px-5 py-16 sm:px-8 sm:py-24">
       <h1 className="text-2xl font-normal tracking-[-0.015em] text-[#141413]">
         Page not found
       </h1>
