@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #fdfdfc;
+  color: #141413;
+  font-family:
+    Charter,
+    "Bitstream Charter",
+    "Iowan Old Style",
+    "Palatino Linotype",
+    Palatino,
+    "Sitka Text",
+    Cambria,
+    Georgia,
+    serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #e8e6df;
+  color: #141413;
+}
