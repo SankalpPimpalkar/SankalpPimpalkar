@@ -12,6 +12,8 @@ const errorMessages: Record<string, string> = {
   unauthorized:
     "That Google account is not authorized to manage this portfolio.",
   missing_code: "Sign-in response was missing an authorization code.",
+  session_expired:
+    "Sign-in session expired or was already used. Please click Continue with Google to try again.",
   oauth_failed: "Google sign-in failed. Please try again.",
 };
 
