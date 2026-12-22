@@ -6,13 +6,17 @@ import {
   saveExperienceAction,
 } from "@/app/internal-studio/actions";
 import type { AdminExperienceRow } from "@/app/internal-studio/types";
-
-const inputClass =
-  "w-full border border-[#d6d4cc] bg-white px-3 py-1.5 text-[15px] text-[#141413] outline-none focus:border-[#141413]";
-const labelClass =
-  "mb-1 block text-xs font-semibold uppercase tracking-[0.12em] text-[#5c5b56]";
-const primaryButtonClass =
-  "cursor-pointer border border-[#141413] bg-[#141413] px-4 py-1.5 text-sm text-[#fdfdfc] hover:bg-[#2c2c29] disabled:opacity-60";
+import {
+  adminAddButtonClass,
+  adminInputClass,
+  adminLabelClass,
+  adminPrimaryButtonClass,
+  CollapsibleCard,
+  InlineConfirmDelete,
+  OrderStepper,
+  StatusNotice,
+  ToggleChip,
+} from "./ui";
 
 interface ExperienceEditorProps {
   items: AdminExperienceRow[];
@@ -78,7 +82,6 @@ function ExperienceForm({
 
   async function handleDelete() {
     if (!initial || !onDelete) return;
-    if (!window.confirm(`Delete experience at "${initial.company}"?`)) return;
     setBusy(true);
     const result = await deleteExperienceAction(initial.id);
     if (result.ok) {
@@ -91,129 +94,147 @@ function ExperienceForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-3 border border-[#e5e4df] bg-white/60 p-4"
-    >
-      <div className="grid gap-3 sm:grid-cols-3">
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         <div>
-          <label className={labelClass}>Company</label>
+          <label className={adminLabelClass}>Company</label>
           <input
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
         <div>
-          <label className={labelClass}>Role</label>
+          <label className={adminLabelClass}>Role</label>
           <input
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
         <div>
-          <label className={labelClass}>Period</label>
+          <label className={adminLabelClass}>Period</label>
           <input
             value={period}
             onChange={(e) => setPeriod(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
       </div>
 
       <div>
-        <label className={labelClass}>Highlights (one bullet per line)</label>
+        <label className={adminLabelClass}>
+          Highlights (one bullet per line)
+        </label>
         <textarea
-          rows={4}
+          rows={5}
           value={highlightsRaw}
           onChange={(e) => setHighlightsRaw(e.target.value)}
-          className={inputClass}
+          className={adminInputClass}
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <div className="flex flex-wrap items-center gap-4 text-sm text-[#4a4945]">
-          <label className="flex items-center gap-1.5">
-            <input
-              type="checkbox"
-              checked={isVisible}
-              onChange={(e) => setIsVisible(e.target.checked)}
-            />
-            Visible
-          </label>
-          <label className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-[0.1em] text-[#5c5b56]">
-              Order
-            </span>
-            <input
-              type="number"
-              value={sortOrder}
-              onChange={(e) => setSortOrder(Number(e.target.value))}
-              className="w-16 border border-[#d6d4cc] bg-white px-2 py-1 text-sm text-[#141413]"
-            />
-          </label>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ToggleChip
+          checked={isVisible}
+          onChange={setIsVisible}
+          label="Visible"
+        />
+        <OrderStepper value={sortOrder} onChange={setSortOrder} />
+      </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          {message && (
-            <p
-              className={`text-sm ${isError ? "text-[#8c3a32]" : "text-[#4a4945]"}`}
-            >
-              {message}
-            </p>
-          )}
-          {initial && onDelete && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleDelete}
-              className="cursor-pointer text-xs text-[#8c3a32] underline underline-offset-[3px] hover:opacity-80"
-            >
-              Delete
-            </button>
-          )}
-          <button type="submit" disabled={busy} className={primaryButtonClass}>
-            {busy ? "Saving..." : initial ? "Save" : "Add experience"}
-          </button>
-        </div>
+      {message && <StatusNotice message={message} isError={isError} />}
+
+      <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        {initial && onDelete ? (
+          <InlineConfirmDelete disabled={busy} onConfirm={handleDelete} />
+        ) : (
+          <span />
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className={adminPrimaryButtonClass}
+        >
+          {busy ? "Saving..." : initial ? "Save changes" : "Add experience"}
+        </button>
       </div>
     </form>
   );
 }
 
 export function ExperienceEditor({ items, onUpdate }: ExperienceEditorProps) {
-  return (
-    <div className="space-y-8">
-      <section className="space-y-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c5b56]">
-          Experience Entries ({items.length})
-        </h2>
-        {items.map((item) => (
-          <ExperienceForm
-            key={item.id}
-            initial={item}
-            onSave={(saved) =>
-              onUpdate(
-                sortRows(items.map((row) => (row.id === saved.id ? saved : row))),
-              )
-            }
-            onDelete={(id) => onUpdate(items.filter((row) => row.id !== id))}
-          />
-        ))}
-      </section>
+  const [openId, setOpenId] = useState<number | null>(null);
+  const [showAdd, setShowAdd] = useState(false);
 
-      <section className="space-y-4 border-t border-[#e5e4df] pt-8">
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c5b56]">
-          Add Experience
+          Experience ({items.length})
         </h2>
-        <ExperienceForm
-          onSave={(created) => onUpdate(sortRows([...items, created]))}
-        />
-      </section>
-    </div>
+        <button
+          type="button"
+          onClick={() => setShowAdd((prev) => !prev)}
+          className={adminAddButtonClass}
+        >
+          {showAdd ? "Close" : "+ Add role"}
+        </button>
+      </div>
+
+      {showAdd && (
+        <div className="rounded-lg border border-[#141413] bg-white p-4">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#5c5b56]">
+            New Experience
+          </p>
+          <ExperienceForm
+            onSave={(created) => {
+              onUpdate(sortRows([...items, created]));
+              setShowAdd(false);
+            }}
+          />
+        </div>
+      )}
+
+      <div className="space-y-3">
+        {items.map((item) => (
+          <CollapsibleCard
+            key={item.id}
+            title={item.company}
+            subtitle={`${item.role} · ${item.period}`}
+            order={item.sort_order}
+            isVisible={item.is_visible}
+            isOpen={openId === item.id}
+            onToggle={() =>
+              setOpenId((prev) => (prev === item.id ? null : item.id))
+            }
+          >
+            <ExperienceForm
+              initial={item}
+              onSave={(saved) =>
+                onUpdate(
+                  sortRows(
+                    items.map((row) => (row.id === saved.id ? saved : row)),
+                  ),
+                )
+              }
+              onDelete={(id) => {
+                onUpdate(items.filter((row) => row.id !== id));
+                setOpenId(null);
+              }}
+            />
+          </CollapsibleCard>
+        ))}
+
+        {items.length === 0 && (
+          <p className="rounded-lg border border-dashed border-[#d6d4cc] px-4 py-6 text-center text-sm italic text-[#5c5b56]">
+            No experience entries yet. Tap &ldquo;+ Add role&rdquo; to create one.
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

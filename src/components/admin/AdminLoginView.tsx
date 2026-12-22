@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { StatusNotice } from "./ui";
 
 interface AdminLoginViewProps {
   error?: string;
@@ -53,48 +54,51 @@ export function AdminLoginView({ error, currentEmail }: AdminLoginViewProps) {
     clientError || (error ? errorMessages[error] || error : null);
 
   return (
-    <section className="max-w-md py-12">
-      <h1 className="text-2xl font-normal tracking-[-0.015em] text-[#141413]">
-        Portfolio Studio
-      </h1>
-      <p className="mt-2 text-[15.5px] leading-[1.68] text-[#4a4945]">
-        Sign in with the authorized Google account to manage content, links, and
-        resume files.
-      </p>
-
-      {currentEmail && (
-        <p className="mt-4 border-l-2 border-[#b8b6ae] pl-3 text-sm text-[#4a4945]">
-          Currently signed in as <strong>{currentEmail}</strong>, which does not
-          have access.
+    <section className="mx-auto max-w-md py-10 sm:py-16">
+      <div className="rounded-lg border border-[#e5e4df] bg-white p-6 sm:border-0 sm:bg-transparent sm:p-0">
+        <h1 className="text-2xl font-normal tracking-[-0.015em] text-[#141413]">
+          Portfolio Studio
+        </h1>
+        <p className="mt-2 text-[15.5px] leading-[1.68] text-[#4a4945]">
+          Sign in with the authorized Google account to manage content, links,
+          and resume files.
         </p>
-      )}
-
-      {displayError && (
-        <p className="mt-4 border-l-2 border-[#8c3a32] pl-3 text-sm text-[#8c3a32]">
-          {displayError}
-        </p>
-      )}
-
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <button
-          type="button"
-          onClick={handleGoogleSignIn}
-          disabled={loading}
-          className="cursor-pointer border border-[#141413] bg-[#141413] px-5 py-2 text-sm text-[#fdfdfc] transition-colors hover:bg-[#2c2c29] disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {loading ? "Redirecting to Google..." : "Continue with Google"}
-        </button>
 
         {currentEmail && (
-          <form action="/auth/signout" method="post">
-            <button
-              type="submit"
-              className="cursor-pointer text-sm text-[#141413] underline decoration-[#b8b6ae] underline-offset-[3px] transition-colors hover:decoration-[#141413]"
-            >
-              Sign out
-            </button>
-          </form>
+          <p className="mt-4 rounded-md border border-[#e5e4df] bg-[#f7f6f2] px-3 py-2 text-sm text-[#4a4945]">
+            Currently signed in as{" "}
+            <strong className="break-all">{currentEmail}</strong>, which does
+            not have access.
+          </p>
         )}
+
+        {displayError && (
+          <div className="mt-4">
+            <StatusNotice message={displayError} isError />
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={loading}
+            className="inline-flex min-h-[48px] w-full cursor-pointer touch-manipulation items-center justify-center rounded-md border border-[#141413] bg-[#141413] px-5 py-2.5 text-sm font-medium text-[#fdfdfc] transition-colors hover:bg-[#2c2c29] active:bg-[#2c2c29] disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[42px] sm:w-auto"
+          >
+            {loading ? "Redirecting to Google..." : "Continue with Google"}
+          </button>
+
+          {currentEmail && (
+            <form action="/auth/signout" method="post" className="w-full sm:w-auto">
+              <button
+                type="submit"
+                className="inline-flex min-h-[44px] w-full cursor-pointer touch-manipulation items-center justify-center rounded-md border border-[#d6d4cc] bg-white px-4 py-2 text-sm text-[#141413] transition-colors hover:border-[#141413] sm:min-h-[42px] sm:w-auto sm:border-transparent sm:bg-transparent sm:underline sm:decoration-[#b8b6ae] sm:underline-offset-[3px]"
+              >
+                Sign out
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

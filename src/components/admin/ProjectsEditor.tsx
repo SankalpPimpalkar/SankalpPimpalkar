@@ -6,13 +6,17 @@ import {
   saveProjectAction,
 } from "@/app/internal-studio/actions";
 import type { AdminProjectRow } from "@/app/internal-studio/types";
-
-const inputClass =
-  "w-full border border-[#d6d4cc] bg-white px-3 py-1.5 text-[15px] text-[#141413] outline-none focus:border-[#141413]";
-const labelClass =
-  "mb-1 block text-xs font-semibold uppercase tracking-[0.12em] text-[#5c5b56]";
-const primaryButtonClass =
-  "cursor-pointer border border-[#141413] bg-[#141413] px-4 py-1.5 text-sm text-[#fdfdfc] hover:bg-[#2c2c29] disabled:opacity-60";
+import {
+  adminAddButtonClass,
+  adminInputClass,
+  adminLabelClass,
+  adminPrimaryButtonClass,
+  CollapsibleCard,
+  InlineConfirmDelete,
+  OrderStepper,
+  StatusNotice,
+  ToggleChip,
+} from "./ui";
 
 interface ProjectsEditorProps {
   items: AdminProjectRow[];
@@ -81,7 +85,6 @@ function ProjectForm({
 
   async function handleDelete() {
     if (!initial || !onDelete) return;
-    if (!window.confirm(`Delete project "${initial.name}"?`)) return;
     setBusy(true);
     const result = await deleteProjectAction(initial.id);
     if (result.ok) {
@@ -94,141 +97,165 @@ function ProjectForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-3 border border-[#e5e4df] bg-white/60 p-4"
-    >
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className={labelClass}>Project Name</label>
+          <label className={adminLabelClass}>Project Name</label>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
         <div>
-          <label className={labelClass}>Tech Stack</label>
+          <label className={adminLabelClass}>Tech Stack</label>
           <input
             value={stack}
             onChange={(e) => setStack(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className={labelClass}>Live URL (optional)</label>
+          <label className={adminLabelClass}>Live URL (optional)</label>
           <input
+            inputMode="url"
+            autoCapitalize="none"
+            autoCorrect="off"
             value={liveUrl}
             onChange={(e) => setLiveUrl(e.target.value)}
             placeholder="https://..."
-            className={inputClass}
+            className={adminInputClass}
           />
         </div>
         <div>
-          <label className={labelClass}>GitHub URL (optional)</label>
+          <label className={adminLabelClass}>GitHub URL (optional)</label>
           <input
+            inputMode="url"
+            autoCapitalize="none"
+            autoCorrect="off"
             value={githubUrl}
             onChange={(e) => setGithubUrl(e.target.value)}
             placeholder="https://github.com/..."
-            className={inputClass}
+            className={adminInputClass}
           />
         </div>
       </div>
 
       <div>
-        <label className={labelClass}>Highlights (one bullet per line)</label>
+        <label className={adminLabelClass}>
+          Highlights (one bullet per line)
+        </label>
         <textarea
-          rows={4}
+          rows={5}
           value={highlightsRaw}
           onChange={(e) => setHighlightsRaw(e.target.value)}
-          className={inputClass}
+          className={adminInputClass}
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <div className="flex flex-wrap items-center gap-4 text-sm text-[#4a4945]">
-          <label className="flex items-center gap-1.5">
-            <input
-              type="checkbox"
-              checked={isVisible}
-              onChange={(e) => setIsVisible(e.target.checked)}
-            />
-            Visible
-          </label>
-          <label className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-[0.1em] text-[#5c5b56]">
-              Order
-            </span>
-            <input
-              type="number"
-              value={sortOrder}
-              onChange={(e) => setSortOrder(Number(e.target.value))}
-              className="w-16 border border-[#d6d4cc] bg-white px-2 py-1 text-sm text-[#141413]"
-            />
-          </label>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ToggleChip
+          checked={isVisible}
+          onChange={setIsVisible}
+          label="Visible"
+        />
+        <OrderStepper value={sortOrder} onChange={setSortOrder} />
+      </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          {message && (
-            <p
-              className={`text-sm ${isError ? "text-[#8c3a32]" : "text-[#4a4945]"}`}
-            >
-              {message}
-            </p>
-          )}
-          {initial && onDelete && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleDelete}
-              className="cursor-pointer text-xs text-[#8c3a32] underline underline-offset-[3px] hover:opacity-80"
-            >
-              Delete
-            </button>
-          )}
-          <button type="submit" disabled={busy} className={primaryButtonClass}>
-            {busy ? "Saving..." : initial ? "Save" : "Add project"}
-          </button>
-        </div>
+      {message && <StatusNotice message={message} isError={isError} />}
+
+      <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        {initial && onDelete ? (
+          <InlineConfirmDelete disabled={busy} onConfirm={handleDelete} />
+        ) : (
+          <span />
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className={adminPrimaryButtonClass}
+        >
+          {busy ? "Saving..." : initial ? "Save changes" : "Add project"}
+        </button>
       </div>
     </form>
   );
 }
 
 export function ProjectsEditor({ items, onUpdate }: ProjectsEditorProps) {
+  const [openId, setOpenId] = useState<number | null>(null);
+  const [showAdd, setShowAdd] = useState(false);
+
   return (
-    <div className="space-y-8">
-      <section className="space-y-4">
+    <section className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c5b56]">
           Projects ({items.length})
         </h2>
-        {items.map((item) => (
-          <ProjectForm
-            key={item.id}
-            initial={item}
-            onSave={(saved) =>
-              onUpdate(
-                sortRows(items.map((row) => (row.id === saved.id ? saved : row))),
-              )
-            }
-            onDelete={(id) => onUpdate(items.filter((row) => row.id !== id))}
-          />
-        ))}
-      </section>
+        <button
+          type="button"
+          onClick={() => setShowAdd((prev) => !prev)}
+          className={adminAddButtonClass}
+        >
+          {showAdd ? "Close" : "+ Add project"}
+        </button>
+      </div>
 
-      <section className="space-y-4 border-t border-[#e5e4df] pt-8">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c5b56]">
-          Add Project
-        </h2>
-        <ProjectForm
-          onSave={(created) => onUpdate(sortRows([...items, created]))}
-        />
-      </section>
-    </div>
+      {showAdd && (
+        <div className="rounded-lg border border-[#141413] bg-white p-4">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#5c5b56]">
+            New Project
+          </p>
+          <ProjectForm
+            onSave={(created) => {
+              onUpdate(sortRows([...items, created]));
+              setShowAdd(false);
+            }}
+          />
+        </div>
+      )}
+
+      <div className="space-y-3">
+        {items.map((item) => (
+          <CollapsibleCard
+            key={item.id}
+            title={item.name}
+            subtitle={item.stack}
+            order={item.sort_order}
+            isVisible={item.is_visible}
+            isOpen={openId === item.id}
+            onToggle={() =>
+              setOpenId((prev) => (prev === item.id ? null : item.id))
+            }
+          >
+            <ProjectForm
+              initial={item}
+              onSave={(saved) =>
+                onUpdate(
+                  sortRows(
+                    items.map((row) => (row.id === saved.id ? saved : row)),
+                  ),
+                )
+              }
+              onDelete={(id) => {
+                onUpdate(items.filter((row) => row.id !== id));
+                setOpenId(null);
+              }}
+            />
+          </CollapsibleCard>
+        ))}
+
+        {items.length === 0 && (
+          <p className="rounded-lg border border-dashed border-[#d6d4cc] px-4 py-6 text-center text-sm italic text-[#5c5b56]">
+            No projects yet. Tap &ldquo;+ Add project&rdquo; to create one.
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

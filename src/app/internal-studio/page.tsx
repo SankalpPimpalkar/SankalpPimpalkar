@@ -147,7 +147,7 @@ export default function InternalStudioPage(props: {
   searchParams: SearchParamsPromise;
 }) {
   return (
-    <main className="mx-auto max-w-[54rem] px-6 py-14 sm:py-16">
+    <main className="mx-auto max-w-[54rem] px-4 pt-6 pb-28 sm:px-6 sm:py-16">
       <Suspense
         fallback={
           <p className="text-sm italic text-[#5c5b56]">Loading studio...</p>

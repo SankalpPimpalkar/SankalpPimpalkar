@@ -6,13 +6,17 @@ import {
   saveLinkAction,
 } from "@/app/internal-studio/actions";
 import type { AdminLinkRow } from "@/app/internal-studio/types";
-
-const inputClass =
-  "w-full border border-[#d6d4cc] bg-white px-3 py-1.5 text-[15px] text-[#141413] outline-none focus:border-[#141413]";
-const labelClass =
-  "mb-1 block text-xs font-semibold uppercase tracking-[0.12em] text-[#5c5b56]";
-const primaryButtonClass =
-  "cursor-pointer border border-[#141413] bg-[#141413] px-4 py-1.5 text-sm text-[#fdfdfc] hover:bg-[#2c2c29] disabled:opacity-60";
+import {
+  adminAddButtonClass,
+  adminInputClass,
+  adminLabelClass,
+  adminPrimaryButtonClass,
+  CollapsibleCard,
+  InlineConfirmDelete,
+  OrderStepper,
+  StatusNotice,
+  ToggleChip,
+} from "./ui";
 
 interface LinksEditorProps {
   items: AdminLinkRow[];
@@ -76,7 +80,6 @@ function LinkForm({
 
   async function handleDelete() {
     if (!initial || !onDelete) return;
-    if (!window.confirm(`Delete link "${initial.label}"?`)) return;
     setBusy(true);
     const result = await deleteLinkAction(initial.id);
     if (result.ok) {
@@ -89,122 +92,142 @@ function LinkForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-3 border border-[#e5e4df] bg-white/60 p-4"
-    >
-      <div className="grid gap-3 sm:grid-cols-3">
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         <div>
-          <label className={labelClass}>Label</label>
+          <label className={adminLabelClass}>Label</label>
           <input
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
         <div className="sm:col-span-2">
-          <label className={labelClass}>URL / Mailto</label>
+          <label className={adminLabelClass}>URL / Mailto</label>
           <input
+            inputMode="url"
+            autoCapitalize="none"
+            autoCorrect="off"
             value={href}
             onChange={(e) => setHref(e.target.value)}
-            className={inputClass}
+            className={adminInputClass}
             required
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-5 text-sm text-[#4a4945]">
-        <label className="flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            checked={external}
-            onChange={(e) => setExternal(e.target.checked)}
-          />
-          External tab
-        </label>
-        <label className="flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            checked={isResume}
-            onChange={(e) => setIsResume(e.target.checked)}
-          />
-          Uses uploaded resume PDF
-        </label>
-        <label className="flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            checked={isVisible}
-            onChange={(e) => setIsVisible(e.target.checked)}
-          />
-          Visible
-        </label>
-        <label className="flex items-center gap-2">
-          <span className="text-xs uppercase tracking-[0.1em] text-[#5c5b56]">
-            Order
-          </span>
-          <input
-            type="number"
-            value={sortOrder}
-            onChange={(e) => setSortOrder(Number(e.target.value))}
-            className="w-16 border border-[#d6d4cc] bg-white px-2 py-1 text-sm text-[#141413]"
-          />
-        </label>
+      <div className="flex flex-wrap items-center gap-2">
+        <ToggleChip
+          checked={external}
+          onChange={setExternal}
+          label="External tab"
+        />
+        <ToggleChip
+          checked={isResume}
+          onChange={setIsResume}
+          label="Uses resume PDF"
+        />
+        <ToggleChip
+          checked={isVisible}
+          onChange={setIsVisible}
+          label="Visible"
+        />
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 pt-1">
-        <button type="submit" disabled={busy} className={primaryButtonClass}>
+      <div className="flex items-center">
+        <OrderStepper value={sortOrder} onChange={setSortOrder} />
+      </div>
+
+      {message && <StatusNotice message={message} isError={isError} />}
+
+      <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        {initial && onDelete ? (
+          <InlineConfirmDelete disabled={busy} onConfirm={handleDelete} />
+        ) : (
+          <span />
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className={adminPrimaryButtonClass}
+        >
           {busy ? "Saving..." : initial ? "Save link" : "Add link"}
         </button>
-        {initial && onDelete && (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={handleDelete}
-            className="cursor-pointer text-xs text-[#8c3a32] underline underline-offset-[3px] hover:opacity-80"
-          >
-            Delete
-          </button>
-        )}
-        {message && (
-          <p
-            className={`text-sm ${isError ? "text-[#8c3a32]" : "text-[#4a4945]"}`}
-          >
-            {message}
-          </p>
-        )}
       </div>
     </form>
   );
 }
 
 export function LinksEditor({ items, onUpdate }: LinksEditorProps) {
-  return (
-    <div className="space-y-8">
-      <section className="space-y-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c5b56]">
-          Existing Links ({items.length})
-        </h2>
-        {items.map((item) => (
-          <LinkForm
-            key={item.id}
-            initial={item}
-            onSave={(saved) =>
-              onUpdate(
-                sortRows(items.map((row) => (row.id === saved.id ? saved : row))),
-              )
-            }
-            onDelete={(id) => onUpdate(items.filter((row) => row.id !== id))}
-          />
-        ))}
-      </section>
+  const [openId, setOpenId] = useState<number | null>(null);
+  const [showAdd, setShowAdd] = useState(false);
 
-      <section className="space-y-4 border-t border-[#e5e4df] pt-8">
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5c5b56]">
-          Add New Link
+          Links ({items.length})
         </h2>
-        <LinkForm onSave={(created) => onUpdate(sortRows([...items, created]))} />
-      </section>
-    </div>
+        <button
+          type="button"
+          onClick={() => setShowAdd((prev) => !prev)}
+          className={adminAddButtonClass}
+        >
+          {showAdd ? "Close" : "+ Add link"}
+        </button>
+      </div>
+
+      {showAdd && (
+        <div className="rounded-lg border border-[#141413] bg-white p-4">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#5c5b56]">
+            New Link
+          </p>
+          <LinkForm
+            onSave={(created) => {
+              onUpdate(sortRows([...items, created]));
+              setShowAdd(false);
+            }}
+          />
+        </div>
+      )}
+
+      <div className="space-y-3">
+        {items.map((item) => (
+          <CollapsibleCard
+            key={item.id}
+            title={item.label}
+            subtitle={item.href}
+            order={item.sort_order}
+            isVisible={item.is_visible}
+            isOpen={openId === item.id}
+            onToggle={() =>
+              setOpenId((prev) => (prev === item.id ? null : item.id))
+            }
+          >
+            <LinkForm
+              initial={item}
+              onSave={(saved) =>
+                onUpdate(
+                  sortRows(
+                    items.map((row) => (row.id === saved.id ? saved : row)),
+                  ),
+                )
+              }
+              onDelete={(id) => {
+                onUpdate(items.filter((row) => row.id !== id));
+                setOpenId(null);
+              }}
+            />
+          </CollapsibleCard>
+        ))}
+
+        {items.length === 0 && (
+          <p className="rounded-lg border border-dashed border-[#d6d4cc] px-4 py-6 text-center text-sm italic text-[#5c5b56]">
+            No links yet. Tap &ldquo;+ Add link&rdquo; to create one.
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
