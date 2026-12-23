@@ -1,87 +1,135 @@
-# Sankalp Pimpalkar | Portfolio
+<a href="https://leetcode.com/u/tty9fx29DP/">
+  <img width="100%" src="https://leetcard.jacoblin.cool/SankalpPimpalkar?theme=catppuccinMocha&font=Montserrat" alt="LeetCode stats" />
+</a>
 
-Single-page, text-based, light-theme editorial serif portfolio built with Next.js (App Router, Cache Components ISR), TypeScript, Tailwind CSS, and Supabase (Postgres + Auth + Storage) with static fallback data.
+<br/>
 
-## Structure
+<a href="https://github.com/SankalpPimpalkar">
+  <img width="100%" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=00FF41&background=0D111700&vCenter=true&width=1000&height=40&lines=Full+Stack+Developer;Backend+%26+System+Design;Building+Agentic+AI+Workflows;Slow+and+steady.+One+problem+at+a+time." alt="typing" />
+</a>
 
-```text
-├── public/
-│   ├── Sankalp_Pimpalkar_Resume.pdf     # Fallback local resume PDF
-│   └── googlea5594b47e56355cd.html
-├── supabase/
-│   ├── schema.sql                       # Tables, RLS (public read + admin write), Storage bucket
-│   └── seed.sql                         # Seed matching src/data/portfolio.ts
-└── src/
-    ├── proxy.ts                         # Rewrites secret ADMIN_PATH & refreshes Auth cookies
-    ├── app/
-    │   ├── api/revalidate/route.ts      # On-demand ISR webhook (POST)
-    │   ├── auth/
-    │   │   ├── callback/route.ts        # Google OAuth PKCE callback
-    │   │   └── signout/route.ts         # Sign out handler (POST)
-    │   ├── internal-studio/             # Hidden admin route (404 if hit directly)
-    │   │   ├── actions.ts               # Authenticated Server Actions + updateTag()
-    │   │   ├── page.tsx
-    │   │   └── types.ts
-    │   ├── globals.css                  # Light-only paper theme and serif stack
-    │   ├── icon.svg                     # Minimal typographic favicon
-    │   ├── layout.tsx                   # Cached generateMetadata() & JsonLd
-    │   ├── not-found.tsx                # Minimal 404 page
-    │   ├── page.tsx                     # ISR single-page portfolio entry
-    │   ├── robots.ts                    # Generated /robots.txt
-    │   └── sitemap.ts                   # Cached same-origin /sitemap.xml
-    ├── components/
-    │   ├── admin/                       # Light-theme editorial Studio editors
-    │   └── ...                          # Public portfolio Server Components
-    ├── data/
-    │   └── portfolio.ts                 # Typed fallback data source
-    └── lib/
-        ├── adminConfig.ts               # ADMIN_PATH & admin email guard
-        ├── getPortfolioData.ts          # Cached Supabase fetch + fallback
-        ├── supabase.ts                  # Public server client + Storage URL helper
-        └── supabase/
-            ├── client.ts                # @supabase/ssr browser client
-            └── server.ts                # @supabase/ssr server client
+<br/>
+
+
+```console
+sankalp@dev:~$ whoami
+Sankalp Pimpalkar
+
+sankalp@dev:~$ cat about.txt
+role       : Full Stack Developer @ Sandeep Sawant Group, Mumbai
+focus      : Backend architecture, system design, AI/ML
+education  : B.E. Mechatronics Engineering, Terna Engineering College (2022-2026)
+building   : Scalable NestJS backend (monolith -> microservices)
+learning   : System Design, DSA, Agentic Workflows
+challenge  : 100 Days of Code
 ```
 
-## Environment Variables
+## `$ ps aux | grep learning`
 
-Copy `.env.example` to `.env`:
+```console
+sankalp@dev:~$ ps aux | grep learning
+PID  TOPIC               STATUS    NOTES
+101  system-design       running   hands-on via NestJS, monolith -> microservices
+102  dsa                 running   A2Z Sheet, now on Hashing (Blind 75 completed)
+103  agentic-workflows   running   multi-agent systems with LangGraph
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET=portfolio
-REVALIDATE_SECRET=your-random-secret
-ADMIN_PATH=/sp-studio
+sankalp@dev:~$ cat blind75.md
+[x] Arrays   [x] Strings   [x] Binary   [x] LinkedList   [x] Tree
+[x] Graph    [x] Matrix    [x] Heap     [x] Interval     [x] DP
 ```
 
-## Hidden Admin Studio & Google OAuth Setup
+## `$ ls ~/skills`
 
-The admin dashboard is only accessible at the path configured in `ADMIN_PATH` (default `/sp-studio`). Requests directly to `/internal-studio` return `404`, and admin/auth responses include `X-Robots-Tag: noindex, nofollow, noarchive`.
+```console
+sankalp@dev:~$ ls skills/languages
+```
+<img src="https://img.shields.io/badge/-JavaScript-21262d?style=flat-square&logo=javascript&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Python-21262d?style=flat-square&logo=python&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-C-21262d?style=flat-square&logo=c&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-C++-21262d?style=flat-square&logo=cplusplus&logoColor=00ff41" />
 
-Authorization is enforced in **two places** for `sankalp.pimpalkar.dev@gmail.com` via Google OAuth:
-1. Next.js OAuth callback + Server Actions (`requireAdmin()`).
-2. Postgres & Storage RLS via `public.is_portfolio_admin()`.
+```console
+sankalp@dev:~$ ls skills/frontend
+```
+<img src="https://img.shields.io/badge/-React.js-21262d?style=flat-square&logo=react&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Next.js-21262d?style=flat-square&logo=nextdotjs&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Tailwind_CSS-21262d?style=flat-square&logo=tailwindcss&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Redux-21262d?style=flat-square&logo=redux&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-React_Native-21262d?style=flat-square&logo=react&logoColor=00ff41" />
 
-### One-time Supabase Dashboard setup for Google login
-1. Go to **Authentication -> Sign In / Providers -> Google**, enable Google, and paste your Google OAuth Client ID and Client Secret from Google Cloud Console.
-2. In Google Cloud Console, add the Supabase callback URL shown on that screen to **Authorized redirect URIs**.
-3. In Supabase **Authentication -> URL Configuration**, add these Redirect URLs:
-   - `http://localhost:3000/auth/callback`
-   - `https://shanky.in/auth/callback`
-4. Visit `http://localhost:3000/sp-studio` (or your custom `ADMIN_PATH`) and sign in with `sankalp.pimpalkar.dev@gmail.com`.
+```console
+sankalp@dev:~$ ls skills/backend
+```
+<img src="https://img.shields.io/badge/-Node.js-21262d?style=flat-square&logo=nodedotjs&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Express.js-21262d?style=flat-square&logo=express&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-NestJS-21262d?style=flat-square&logo=nestjs&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Django-21262d?style=flat-square&logo=django&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Django_REST_Framework-21262d?style=flat-square&logo=django&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Flask-21262d?style=flat-square&logo=flask&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-FastAPI-21262d?style=flat-square&logo=fastapi&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Prisma-21262d?style=flat-square&logo=prisma&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-SQLAlchemy-21262d?style=flat-square&logo=sqlalchemy&logoColor=00ff41" />
 
-## ISR & On-Demand Revalidation
+```console
+sankalp@dev:~$ ls skills/architecture
+```
+<img src="https://img.shields.io/badge/-System_Design-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Microservices-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-REST_APIs-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Message_Queues-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Cron_Jobs-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-DSA-21262d?style=flat-square" />
 
-- **Automatic ISR**: `getPortfolioData()`, `page.tsx`, `generateMetadata()`, and `JsonLd` use `"use cache"` with `cacheLife("hours")` and `cacheTag("portfolio")`. `sitemap.ts` revalidates daily (`cacheLife("days")`).
-- **Studio Saves**: Every Server Action calls `updateTag("portfolio")` so edits appear immediately on the live site.
-- **Webhook**: Send a `POST` request to `/api/revalidate` with `Authorization: Bearer <REVALIDATE_SECRET>` (or `x-revalidate-secret: <REVALIDATE_SECRET>`) to call `revalidateTag("portfolio", "max")`.
+```console
+sankalp@dev:~$ ls skills/auth
+```
+<img src="https://img.shields.io/badge/-Clerk-21262d?style=flat-square&logo=clerk&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-JWT-21262d?style=flat-square&logo=jsonwebtokens&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-RBAC-21262d?style=flat-square" />
 
-## Commands
+```console
+sankalp@dev:~$ ls skills/databases
+```
+<img src="https://img.shields.io/badge/-MongoDB-21262d?style=flat-square&logo=mongodb&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-PostgreSQL-21262d?style=flat-square&logo=postgresql&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-pgvector-21262d?style=flat-square&logo=postgresql&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-MariaDB-21262d?style=flat-square&logo=mariadb&logoColor=00ff41" />
 
-```bash
-npm run dev    # Start local development server
-npm run lint   # Run ESLint
-npm run build  # Build production bundle
-npm run start  # Serve production build
+```console
+sankalp@dev:~$ ls skills/devops
+```
+<img src="https://img.shields.io/badge/-Linux-21262d?style=flat-square&logo=linux&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Docker-21262d?style=flat-square&logo=docker&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Kubernetes-21262d?style=flat-square&logo=kubernetes&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-AWS_S3-21262d?style=flat-square&logo=amazons3&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Azure-21262d?style=flat-square&logo=microsoftazure&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Git-21262d?style=flat-square&logo=git&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-GitHub-21262d?style=flat-square&logo=github&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Render-21262d?style=flat-square&logo=render&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Vercel-21262d?style=flat-square&logo=vercel&logoColor=00ff41" />
+
+```console
+sankalp@dev:~$ ls skills/ai
+```
+<img src="https://img.shields.io/badge/-Agentic_Workflows-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Multi--Agent_Systems-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-RAG-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-LangChain-21262d?style=flat-square&logo=langchain&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-LangGraph-21262d?style=flat-square&logo=langgraph&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Ollama-21262d?style=flat-square&logo=ollama&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Hugging_Face-21262d?style=flat-square&logo=huggingface&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-HNSWLib-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-n8n-21262d?style=flat-square&logo=n8n&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-MCP-21262d?style=flat-square&logo=modelcontextprotocol&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Claude_Code-21262d?style=flat-square&logo=claude&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Cursor-21262d?style=flat-square&logo=cursor&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Google_Antigravity-21262d?style=flat-square&logo=google&logoColor=00ff41" />
+
+## `$ tree ~/projects/personal`
+
+```console
+sankalp@dev:~$ tree projects/personal
+personal
+├── rag-api
+│   ├── about : Document Q&A system, PDF in, context-aware answers out
+│   ├── stack : FastAPI, Python, SQLAlchemy, PostgreSQL (pgvector), Hugging Face
+│   └── flow  : extract -> chunk -> embed -> store -> retrieve -> generate
+│
+├── code-reviewer
+│   ├── about : Multi-agent code review CLI (orchestrator, reviewer, retriever)
+│   ├── stack : Node.js, LangGraph.js, LangChain.js, Ollama, HNSWLib, Simple-Git
+│   └── flow  : local vector search first, Git + filesystem tools as live fallback
+│
+└── nestjs-backend  [in progress]
+    ├── about : Scalable backend built to practice architecture and system design
+    ├── stack : NestJS, Prisma, DTOs with class-validator, repository pattern
+    └── next  : monolith -> microservices
+```
+
+## `$ tree ~/projects/work`
+
+```console
+sankalp@dev:~$ tree projects/work
+work
+├── real-estate-platform  @ Sandeep Sawant Group
+│   ├── about : SEO-optimized listing site, agent inquiry dashboard, CMS admin panel
+│   └── extra : analytics and advertisement management modules
+│
+├── opus-ai  @ Willow Institute
+│   ├── about : AI-powered health monitoring platform
+│   ├── stack : Next.js, Node.js, MongoDB
+│   └── owned : backend architecture, database schema, RBAC
+│
+├── admin-dashboard  @ SuperCeuticals
+│   ├── about : Role-based admin dashboard with granular access control
+│   └── stack : React.js, JWT authentication
+│
+└── workflow-automation  @ UnifyXperts
+    ├── about : Async workflows for client projects
+    └── stack : message queues, cron jobs, n8n pipelines
+```
+
+## `$ cat experience.log`
+
+```console
+sankalp@dev:~$ cat experience.log
+Feb 2026 - Dec 2026  Full Stack Developer          @ Sandeep Sawant Group
+Aug 2025 - Oct 2025  Full Stack Developer Intern   @ UnifyXperts
+Mar 2025 - Aug 2025  Full Stack Developer          @ Willow Institute
+Jul 2024 - Sep 2024  Full Stack Developer Intern   @ SuperCeuticals Pvt. Ltd
 ```
