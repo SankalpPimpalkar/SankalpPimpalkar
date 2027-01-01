@@ -1,135 +1,28 @@
-<a href="https://leetcode.com/u/tty9fx29DP/">
-  <img width="100%" src="https://leetcard.jacoblin.cool/SankalpPimpalkar?theme=catppuccinMocha&font=Montserrat" alt="LeetCode stats" />
-</a>
+# Sankalp Pimpalkar
 
-<br/>
+I specialize in Python backend systems and AI agent engineering, with experience in asynchronous processing, message queues, load testing, and evaluation-driven improvements. B.E. Mechatronics Engineering, Terna Engineering College, University of Mumbai (2026), based in Navi Mumbai, Maharashtra.
 
-<a href="https://github.com/SankalpPimpalkar">
-  <img width="100%" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=00FF41&background=0D111700&vCenter=true&width=1000&height=40&lines=Full+Stack+Developer;Backend+%26+System+Design;Building+Agentic+AI+Workflows;Slow+and+steady.+One+problem+at+a+time." alt="typing" />
-</a>
+**Open to full-time roles**, remote or in India.
 
-<br/>
+[Portfolio](https://shanky.in) · [LinkedIn](https://www.linkedin.com/in/sankalp-pimpalkar-179bbb269/) · [GitHub](https://github.com/SankalpPimpalkar) · [LeetCode](https://leetcode.com/u/tty9fx29DP/) · [Email](mailto:sankalp.pimpalkar.dev@gmail.com)
 
+## Projects
 
-```console
-sankalp@dev:~$ whoami
-Sankalp Pimpalkar
+**[URL Shortener](https://github.com/SankalpPimpalkar/url-shortener)**: a high-throughput URL shortening service with idempotent link creation (SHA-256 + Base62), collision handling, Redis read-through caching, and async click tracking into TimescaleDB.<br>
+It sustained 1,470 requests/sec with 32ms p95 redirect latency and zero failures across 441K load-test requests, processing 1,434 click events/sec.<br>
+<sub>FastAPI, PostgreSQL, Redis Streams, TimescaleDB, Docker · [Source](https://github.com/SankalpPimpalkar/url-shortener)</sub>
 
-sankalp@dev:~$ cat about.txt
-role       : Full Stack Developer @ Sandeep Sawant Group, Mumbai
-focus      : Backend architecture, system design, AI/ML
-education  : B.E. Mechatronics Engineering, Terna Engineering College (2022-2026)
-building   : Scalable NestJS backend (monolith -> microservices)
-learning   : System Design, DSA, Agentic Workflows
-challenge  : 100 Days of Code
-```
+**[AI Agent Service](https://github.com/SankalpPimpalkar/ai-agent)**: a multi-step AI agent service integrating local tools, RAG pipelines (PDF, DOCX, Markdown, text), and MCP-based external tool integrations with persistent session memory and token streaming.<br>
+Improved RAG evaluation scores from 60% to 80% across 26 test cases through retrieval optimization and evaluation-driven improvements.<br>
+<sub>FastAPI, LangChain, LangGraph, ChromaDB, Ollama, MCP · [Source](https://github.com/SankalpPimpalkar/ai-agent)</sub>
 
-## `$ ps aux | grep learning`
+## Experience
 
-```console
-sankalp@dev:~$ ps aux | grep learning
-PID  TOPIC               STATUS    NOTES
-101  system-design       running   hands-on via NestJS, monolith -> microservices
-102  dsa                 running   A2Z Sheet, now on Hashing (Blind 75 completed)
-103  agentic-workflows   running   multi-agent systems with LangGraph
+- **Full Stack Developer, Sandeep Sawant Group**: Feb 2026 to Nov 2026. Built a 0-to-1 Next.js and Supabase real estate platform (400+ listings, 12K+ visits, 50+ leads in 3 months) and cut page load time from 10s to 3s.
+- **Full Stack Developer Intern, UnifyXperts**: Aug 2025 to Oct 2025. Improved backend architecture for 2 client platforms on Frappe and cut API response times by 60% using message queues.
+- **Software Engineer (Contract), Willow Institute**: Mar 2025 to Aug 2025. Architected the backend and MongoDB data models for Opus AI and improved message streaming response time by 50%.
+- **Full Stack Developer Intern, SuperCeuticals Pvt. Ltd**: Jul 2024 to Sep 2024. Migrated a legacy Angular app to React.js, cutting load time from 8s to 5s and initial JS bundle size from 120KB to 60KB.
 
-sankalp@dev:~$ cat blind75.md
-[x] Arrays   [x] Strings   [x] Binary   [x] LinkedList   [x] Tree
-[x] Graph    [x] Matrix    [x] Heap     [x] Interval     [x] DP
-```
+## Skills
 
-## `$ ls ~/skills`
-
-```console
-sankalp@dev:~$ ls skills/languages
-```
-<img src="https://img.shields.io/badge/-JavaScript-21262d?style=flat-square&logo=javascript&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Python-21262d?style=flat-square&logo=python&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-C-21262d?style=flat-square&logo=c&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-C++-21262d?style=flat-square&logo=cplusplus&logoColor=00ff41" />
-
-```console
-sankalp@dev:~$ ls skills/frontend
-```
-<img src="https://img.shields.io/badge/-React.js-21262d?style=flat-square&logo=react&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Next.js-21262d?style=flat-square&logo=nextdotjs&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Tailwind_CSS-21262d?style=flat-square&logo=tailwindcss&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Redux-21262d?style=flat-square&logo=redux&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-React_Native-21262d?style=flat-square&logo=react&logoColor=00ff41" />
-
-```console
-sankalp@dev:~$ ls skills/backend
-```
-<img src="https://img.shields.io/badge/-Node.js-21262d?style=flat-square&logo=nodedotjs&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Express.js-21262d?style=flat-square&logo=express&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-NestJS-21262d?style=flat-square&logo=nestjs&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Django-21262d?style=flat-square&logo=django&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Django_REST_Framework-21262d?style=flat-square&logo=django&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Flask-21262d?style=flat-square&logo=flask&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-FastAPI-21262d?style=flat-square&logo=fastapi&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Prisma-21262d?style=flat-square&logo=prisma&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-SQLAlchemy-21262d?style=flat-square&logo=sqlalchemy&logoColor=00ff41" />
-
-```console
-sankalp@dev:~$ ls skills/architecture
-```
-<img src="https://img.shields.io/badge/-System_Design-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Microservices-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-REST_APIs-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Message_Queues-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Cron_Jobs-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-DSA-21262d?style=flat-square" />
-
-```console
-sankalp@dev:~$ ls skills/auth
-```
-<img src="https://img.shields.io/badge/-Clerk-21262d?style=flat-square&logo=clerk&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-JWT-21262d?style=flat-square&logo=jsonwebtokens&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-RBAC-21262d?style=flat-square" />
-
-```console
-sankalp@dev:~$ ls skills/databases
-```
-<img src="https://img.shields.io/badge/-MongoDB-21262d?style=flat-square&logo=mongodb&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-PostgreSQL-21262d?style=flat-square&logo=postgresql&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-pgvector-21262d?style=flat-square&logo=postgresql&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-MariaDB-21262d?style=flat-square&logo=mariadb&logoColor=00ff41" />
-
-```console
-sankalp@dev:~$ ls skills/devops
-```
-<img src="https://img.shields.io/badge/-Linux-21262d?style=flat-square&logo=linux&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Docker-21262d?style=flat-square&logo=docker&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Kubernetes-21262d?style=flat-square&logo=kubernetes&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-AWS_S3-21262d?style=flat-square&logo=amazons3&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Azure-21262d?style=flat-square&logo=microsoftazure&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Git-21262d?style=flat-square&logo=git&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-GitHub-21262d?style=flat-square&logo=github&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Render-21262d?style=flat-square&logo=render&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Vercel-21262d?style=flat-square&logo=vercel&logoColor=00ff41" />
-
-```console
-sankalp@dev:~$ ls skills/ai
-```
-<img src="https://img.shields.io/badge/-Agentic_Workflows-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-Multi--Agent_Systems-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-RAG-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-LangChain-21262d?style=flat-square&logo=langchain&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-LangGraph-21262d?style=flat-square&logo=langgraph&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Ollama-21262d?style=flat-square&logo=ollama&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Hugging_Face-21262d?style=flat-square&logo=huggingface&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-HNSWLib-21262d?style=flat-square" /> <img src="https://img.shields.io/badge/-n8n-21262d?style=flat-square&logo=n8n&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-MCP-21262d?style=flat-square&logo=modelcontextprotocol&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Claude_Code-21262d?style=flat-square&logo=claude&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Cursor-21262d?style=flat-square&logo=cursor&logoColor=00ff41" /> <img src="https://img.shields.io/badge/-Google_Antigravity-21262d?style=flat-square&logo=google&logoColor=00ff41" />
-
-## `$ tree ~/projects/personal`
-
-```console
-sankalp@dev:~$ tree projects/personal
-personal
-├── rag-api
-│   ├── about : Document Q&A system, PDF in, context-aware answers out
-│   ├── stack : FastAPI, Python, SQLAlchemy, PostgreSQL (pgvector), Hugging Face
-│   └── flow  : extract -> chunk -> embed -> store -> retrieve -> generate
-│
-├── code-reviewer
-│   ├── about : Multi-agent code review CLI (orchestrator, reviewer, retriever)
-│   ├── stack : Node.js, LangGraph.js, LangChain.js, Ollama, HNSWLib, Simple-Git
-│   └── flow  : local vector search first, Git + filesystem tools as live fallback
-│
-└── nestjs-backend  [in progress]
-    ├── about : Scalable backend built to practice architecture and system design
-    ├── stack : NestJS, Prisma, DTOs with class-validator, repository pattern
-    └── next  : monolith -> microservices
-```
-
-## `$ tree ~/projects/work`
-
-```console
-sankalp@dev:~$ tree projects/work
-work
-├── real-estate-platform  @ Sandeep Sawant Group
-│   ├── about : SEO-optimized listing site, agent inquiry dashboard, CMS admin panel
-│   └── extra : analytics and advertisement management modules
-│
-├── opus-ai  @ Willow Institute
-│   ├── about : AI-powered health monitoring platform
-│   ├── stack : Next.js, Node.js, MongoDB
-│   └── owned : backend architecture, database schema, RBAC
-│
-├── admin-dashboard  @ SuperCeuticals
-│   ├── about : Role-based admin dashboard with granular access control
-│   └── stack : React.js, JWT authentication
-│
-└── workflow-automation  @ UnifyXperts
-    ├── about : Async workflows for client projects
-    └── stack : message queues, cron jobs, n8n pipelines
-```
-
-## `$ cat experience.log`
-
-```console
-sankalp@dev:~$ cat experience.log
-Feb 2026 - Dec 2026  Full Stack Developer          @ Sandeep Sawant Group
-Aug 2025 - Oct 2025  Full Stack Developer Intern   @ UnifyXperts
-Mar 2025 - Aug 2025  Full Stack Developer          @ Willow Institute
-Jul 2024 - Sep 2024  Full Stack Developer Intern   @ SuperCeuticals Pvt. Ltd
-```
+**Languages**: Python, JavaScript, TypeScript, SQL · **Backend & APIs**: FastAPI, Node.js, Express.js, Django, REST APIs, WebSockets, SSE, JWT, Message Queues, Background Workers · **Databases**: PostgreSQL, MySQL, MongoDB, Redis, TimescaleDB, SQLite, Supabase · **AI Engineering**: Generative AI, LLM Integration, RAG, AI Agents, LangChain, LangGraph, MCP, Embeddings · **Frontend**: React.js, Next.js, HTML, CSS · **Cloud & DevOps**: AWS, Docker, Docker Compose, CI/CD, Nginx, Linux, Git, GitHub
